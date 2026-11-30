@@ -89,7 +89,7 @@ resource "aws_instance" "web" {
 
 **Can we use something other than inline?**
 
-Yes! You can use script or scripts instead. "inline is an argument in the remote-exec provisioner that accepts multiple commands as a list. Terraform executes those commands sequentially on the remote machine through SSH."
+Yes! You can use script or scripts instead. "inline is an argument in the remote-exec provisioner that **accepts multiple commands as a list**. Terraform executes those commands sequentially on the remote machine through SSH."
 
 **3.Local-exec Provisioner:** Executes commands on the machine where Terraform is running, not on the EC2 instance.
 
