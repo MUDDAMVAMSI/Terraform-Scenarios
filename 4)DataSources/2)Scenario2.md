@@ -41,7 +41,7 @@ resource "aws_instance" "web" {
 }
 ```
 
-**Step 1:** Fetch the existing VPC
+**Step 1: Fetch the existing VPC**
 ```hcl
 data "aws_vpc" "existing" {
   filter {
@@ -58,7 +58,7 @@ data "aws_vpc" "existing" {
   
 Terraform searches AWS for the VPC whose Name tag is Production-VPC
 
-**Step 2:** How do we get the VPC ID?
+**Step 2: How do we get the VPC ID?**
 ```hcl
 data.aws_vpc.existing.id
 ```
@@ -71,7 +71,7 @@ vpc-0abc123456789
 
 We don't need to manually enter that ID in our Terraform code.
 
-**Step 3:** Fetch the subnet inside that VPC
+**Step 3: Fetch the subnet inside that VPC**
 ```hcl
 data "aws_subnet" "existing" {
   filter {
