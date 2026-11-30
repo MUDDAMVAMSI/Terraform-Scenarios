@@ -44,7 +44,11 @@ resource "null_resource" "post_creation" {
 ```
 
 **Interview:**
-In Terraform, we use null_resource when we need to execute some additional actions that are not directly related to creating infrastructure. For example, after creating an EC2 instance, we may need to execute a shell script, trigger an existing automation script or perform a post-creation task. For this, we can use null_resource with local-exec or remote-exec provisioners. We can also use triggers to execute the action again when a particular value, such as the EC2 instance ID, changes. However, in production, we generally prefer user data, Ansible or CI/CD pipelines because Terraform provisioners are difficult to track and manage reliably.
+In Terraform, we use null_resource when we need to execute some additional actions that are not directly related to creating infrastructure. 
+
+For example, after creating an EC2 instance, we may need to execute a shell script, trigger an existing automation script or perform a post-creation task. For this, we can use null_resource with local-exec or remote-exec provisioners. 
+
+We can also use triggers to execute the action again when a particular value, such as the EC2 instance ID, changes. However, in production, we generally prefer user data, Ansible or CI/CD pipelines because Terraform provisioners are difficult to track and manage reliably.
 
 **Scenario-based interview questions**
 
