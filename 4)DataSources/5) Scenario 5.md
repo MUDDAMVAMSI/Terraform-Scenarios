@@ -5,9 +5,10 @@ Your company has an existing IAM role for EC2 instances.
 - How will you attach the existing IAM instance profile to a new EC2 instance?
 
 **Ans**:If my organization already has an IAM role for EC2, I can fetch it using the aws_iam_role data source. However, EC2 requires an IAM instance profile to attach the role. So I use the aws_iam_instance_profile data source to fetch the existing instance profile and pass its name to the EC2 resource using the iam_instance_profile argument. This allows EC2 to access AWS services based on the permissions assigned to that IAM role.
-If my organization already has an IAM role for EC2, I can fetch it using the aws_iam_role data source. However, EC2 requires an IAM instance profile to attach the role. So I use the aws_iam_instance_profile data source to fetch the existing instance profile and pass its name to the EC2 resource using the iam_instance_profile argument. This allows EC2 to access AWS services based on the permissions assigned to that IAM role.
+
 
 **IAM Instance Profile:** An IAM Instance Profile is a container that holds an IAM role so that an EC2 instance can use that role.
+
 ```hcl
 provider "aws" {
   region = "ap-south-1"
